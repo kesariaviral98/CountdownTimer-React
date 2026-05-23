@@ -1,0 +1,197 @@
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Card */
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  padding: 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+  transition: box-shadow 0.4s ease;
+}
+
+.card--finished {
+  box-shadow: 0 0 80px rgba(255, 107, 107, 0.25), 0 30px 60px rgba(0, 0, 0, 0.45);
+  animation: pop 0.8s ease-in-out 3;
+}
+
+@keyframes pop {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.025); }
+}
+
+/* Title */
+.title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+}
+
+/* Ring */
+.ring-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.07);
+  stroke-width: 10;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: #6c63ff;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.85s linear, stroke 0.3s ease;
+}
+
+.card--finished .ring-fill {
+  stroke: #ff6b6b;
+}
+
+/* Time display */
+.time {
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  z-index: 1;
+  transition: color 0.3s ease;
+}
+
+.time--done {
+  color: #ff6b6b;
+}
+
+/* Control buttons */
+.controls {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 0.65rem 1.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn--start {
+  background: #6c63ff;
+  color: #fff;
+}
+.btn--start:hover:not(:disabled) {
+  background: #7d75ff;
+}
+
+.btn--pause {
+  background: #ff6b6b;
+  color: #fff;
+}
+.btn--pause:hover:not(:disabled) {
+  background: #ff8181;
+}
+
+.btn--reset {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.8);
+}
+.btn--reset:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Duration setter */
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.set-input {
+  width: 78px;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 0.88rem;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+}
+
+.set-input:focus {
+  border-color: #6c63ff;
+}
+
+.set-input:disabled {
+  opacity: 0.35;
+}
+
+/* Chrome/Safari number input arrows */
+.set-input::-webkit-inner-spin-button,
+.set-input::-webkit-outer-spin-button {
+  opacity: 0.4;
+}
+
+.set-unit {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.4);
+  user-select: none;
+}
+
+.btn--set {
+  background: rgba(108, 99, 255, 0.25);
+  color: #a09aff;
+  padding: 0.45rem 1rem;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+.btn--set:hover:not(:disabled) {
+  background: rgba(108, 99, 255, 0.45);
+}
